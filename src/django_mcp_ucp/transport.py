@@ -8,7 +8,6 @@ import contextvars
 import json
 
 from django.http import HttpResponse
-from django.views.decorators.csrf import csrf_exempt
 from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
 
 from .protocol.errors import UNAUTHORIZED, http_status_for
@@ -84,7 +83,6 @@ def mcp_view(server, authenticate=None):
     """`authenticate(request)` returns a principal, or None to answer 401. The principal is stored on
     `request.ucp_principal`. Without `authenticate` the endpoint is public."""
 
-    @csrf_exempt
     async def view(request):
         if authenticate is not None:
             principal = authenticate(request)
@@ -93,4 +91,6 @@ def mcp_view(server, authenticate=None):
             request.ucp_principal = principal
         return await handle(request, server)
 
+    # The attribute, not @csrf_exempt: before Django 5.0 the decorator wraps async views in a sync function.
+    view.csrf_exempt = True
     return view
