@@ -2,7 +2,7 @@
 name = "django-mcp-ucp"
 version = "0.1.0.dev0"
 description = "UCP Catalog Search over MCP for Django"
-readme = "ucp-spec/README.md"
+readme = "README.md"
 requires-python = ">=3.10"
 # License not set yet: MIT is proposed, pending dependency/license review (01-architecture.md).
 dependencies = [

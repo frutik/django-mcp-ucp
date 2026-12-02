@@ -61,11 +61,14 @@ class CatalogSearchToolset:
     Products are returned in the order the hook gives them: no reranking or deduplication here.
     """
 
-    def __init__(self, version=None, *, default_limit=DEFAULT_LIMIT, max_limit=50):
+    def __init__(self, version=None, *, default_limit=DEFAULT_LIMIT, max_limit=50, validate_responses=True):
         if not 1 <= default_limit <= max_limit:
             raise ImproperlyConfigured("CatalogSearchToolset needs 1 <= default_limit <= max_limit")
         version = version or ucp_settings()["VERSION"]
         self.default_limit, self.max_limit = default_limit, max_limit
+        # Response validation is most of the protocol overhead (ADR 0008); turn off only with tests that prove
+        # the mapping valid. Plain-JSON serialization is always enforced.
+        self.validate_responses = validate_responses
         self.capability = search_capability(version)
         store = schema_store(version)
         method, components = store.openrpc_method(TOOL)
@@ -127,6 +130,8 @@ class CatalogSearchToolset:
         except (TypeError, ValueError) as exc:
             logger.error("search_catalog response is not plain JSON: %s", type(exc).__name__)
             raise _internal_error() from None
+        if not self.validate_responses:
+            return response
         error = next(iter(self._response.iter_errors(response.structured_content)), None)
         if error is not None:  # log where, never the payload: it is merchant data
             logger.error(

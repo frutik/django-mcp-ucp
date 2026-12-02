@@ -1,6 +1,6 @@
 # django-mcp-ucp — implementation specification
 
-Proposed reusable Django extension for UCP Catalog Search over MCP. Start with `docs/01-architecture.md`, then execute milestone zero in `IMPLEMENTATION.md`. `CLAUDE.md` defines coding-agent constraints. This archive reorganizes the preceding specification into implementation-oriented Markdown files; it is not an implemented or tested package.
+Proposed reusable Django extension for UCP Catalog Search over MCP. Start with `docs/01-architecture.md`, then execute milestone zero in `IMPLEMENTATION.md`. `CLAUDE.md` defines coding-agent constraints. The implemented package is documented in the repository's root `README.md`; these files are the design specification and backlog.
 
 - [Architecture and scope](docs/01-architecture.md)
 - [Protocol foundation](docs/02-protocol.md)

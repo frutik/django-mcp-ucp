@@ -32,10 +32,10 @@ Outcome: ADR 0001 accepted Option A — depend on the `mcp` SDK directly with an
 - [x] Verify exact wire schemas and structured responses (official example round-trips exactly).
 
 ## Milestone 4 — Tests and examples (3–4 days)
-- [ ] Build synthetic Django shop and mapping.
-- [ ] Add official fixtures and independent wire tests.
-- [ ] Test WSGI/ASGI, stateless, security and concurrency.
-- [ ] Add OpenSearch example and run benchmarks.
+- [x] Build synthetic Django shop and mapping (`examples/django_shop`).
+- [x] Add official fixtures and independent wire tests (oracle tasks through the real SDK client; matrix in 05-testing.md).
+- [x] Test WSGI/ASGI, stateless, security and concurrency (C023 timeout out of scope for v0.1).
+- [x] Add OpenSearch example and run benchmarks (OpenSearch backend in `examples/django_shop`, Compose verified for both backends; in-process benchmark of the ORM backend only).
 
 ## Milestone 5 — Release (1–2 days)
 - [ ] Document public API, compatibility, security, conformance coverage and deployment.

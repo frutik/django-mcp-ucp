@@ -1,0 +1,2 @@
+# The example only; the package itself needs none of these.
+uvicorn>=0.30

@@ -235,6 +235,13 @@ def test_invalid_merchant_output_is_a_generic_internal_error(query, caplog):
     assert "Blue Runner" not in caplog.text  # logs name the location, never merchant data
 
 
+def test_response_validation_can_be_disabled_but_json_is_still_enforced():
+    toolset = server.toolsets["search_catalog"]
+    with mock.patch.object(toolset, "validate_responses", False):
+        assert call({"query": "no price"})[0] == 200  # schema violation passes through when disabled
+        assert call({"query": "decimal"})[0] == 500  # non-JSON values never do
+
+
 def test_invalid_configuration():
     with pytest.raises(ImproperlyConfigured):
         CatalogSearchToolset(VERSION, default_limit=60, max_limit=50)

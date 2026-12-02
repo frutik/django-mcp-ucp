@@ -4,12 +4,14 @@ import json
 
 import pytest
 from django.test import Client
+from mcp.server import Server
 from mcp_types import Tool
 
 from django_mcp_ucp.catalog.search import search_capability
 from django_mcp_ucp.protocol.errors import UCPTransportError
 from django_mcp_ucp.protocol.profiles import StaticProfileResolver
 from django_mcp_ucp.server import UCPServer, result
+from django_mcp_ucp.transport import mcp_view
 
 from .test_profiles import PLATFORM
 
@@ -64,6 +66,21 @@ secure = UCPServer(
     authenticate=lambda request: "agent-1" if request.headers.get("Authorization") == "Bearer ok" else None,
     authorize_profile=lambda principal, url: (principal, url) == ("agent-1", GOOD),
 )
+
+
+async def _internal_tools(ctx, params):
+    from mcp_types import ListToolsResult
+
+    return ListToolsResult(
+        tools=[Tool(name="reindex_catalog", description="internal", input_schema={"type": "object"})]
+    )
+
+
+async def _internal_call(ctx, params):
+    return result({"done": True})
+
+
+internal_view = mcp_view(Server("internal", on_list_tools=_internal_tools, on_call_tool=_internal_call))
 pytestmark = pytest.mark.urls("tests.server_urls")
 MODERN = {
     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
@@ -235,3 +252,12 @@ def test_concurrent_asgi_calls_keep_their_own_principal_and_profile():
             assert body["result"]["structuredContent"]["profile"] == GOOD
         else:
             assert status == 401
+
+
+def test_internal_tools_never_reach_the_ucp_endpoint():  # C029
+    status, body = rpc("tools/list", path="/internal/mcp")
+    assert status == 200 and [t["name"] for t in body["result"]["tools"]] == ["reindex_catalog"]
+    status, body = rpc("tools/list")
+    assert [t["name"] for t in body["result"]["tools"]] == ["search_catalog"]
+    status, body = rpc("tools/call", {"name": "reindex_catalog", "arguments": {"meta": agent(GOOD)}})
+    assert status == 400 and body["error"]["code"] == -32602

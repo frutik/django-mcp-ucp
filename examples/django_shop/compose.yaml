@@ -1,0 +1,31 @@
+# ORM backend:        docker compose up --build
+# OpenSearch backend: SHOP_BACKEND=opensearch docker compose --profile opensearch up --build
+services:
+  shop:
+    build:
+      context: ../..
+      dockerfile: examples/django_shop/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DJANGO_SECRET_KEY: change-me  # cursors are signed with it
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      SHOP_PUBLIC_URL: https://shop.example  # what /.well-known/ucp advertises; must be https
+      SHOP_BACKEND: ${SHOP_BACKEND:-orm}
+      OPENSEARCH_URL: http://opensearch:9200
+    depends_on:
+      opensearch:
+        condition: service_healthy
+        required: false
+  opensearch:
+    profiles: [opensearch]
+    image: opensearchproject/opensearch:2.19.1
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"  # local demo only
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf localhost:9200/_cluster/health || exit 1"]
+      interval: 5s
+      retries: 30

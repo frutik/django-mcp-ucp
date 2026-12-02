@@ -1,0 +1,2 @@
+# Optional OpenSearch backend of the example.
+opensearch-py>=2.6

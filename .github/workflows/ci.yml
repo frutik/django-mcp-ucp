@@ -19,6 +19,8 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest -q
+      - run: pytest -q
+        working-directory: examples/django_shop
       - run: pip install build && python -m build
   schemas-reproducible:
     runs-on: ubuntu-latest

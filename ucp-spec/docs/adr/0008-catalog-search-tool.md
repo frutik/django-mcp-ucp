@@ -160,3 +160,18 @@ for every result without `isError`, using an empty schema registry (`mcp/client/
   `meta` (`-32001 invalid_profile_url`).
 
 The suite has 162 tests, all passing locally on Python 3.14 and Django 6.1. CI has not run them.
+
+## Amendment (2026-12-02, Milestone 4): response validation switch
+
+`CatalogSearchToolset(validate_responses=True)` is the default, and stays the default (confirmed 2026-12-02).
+
+The missing deadline on the merchant hook is accepted for v0.1 (decided 2026-12-02): timeouts are the
+merchant backend's job, and C023 is out of scope.
+
+- The in-process benchmark (`examples/django_shop/README.md`) shows that response validation is about
+  85% of the protocol overhead. With it, the overhead is +9 to +32 ms at p50 for 10 to 50 products; without
+  it, +4.5 to +7.7 ms.
+- `validate_responses=False` skips the `search_response` check. Strict plain-JSON serialization still
+  applies. Use it only when tests prove the product mapping produces valid responses.
+- This was proposed as the `VALIDATE_RESPONSES` setting in `02-protocol.md`. It is a constructor argument
+  for the same reason as ADR 0007.
