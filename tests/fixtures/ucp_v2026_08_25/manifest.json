@@ -1,0 +1,31 @@
+{
+  "tag": "v2026-08-25",
+  "commit": "87dd4b1fcff9105d68173120897237fa784c74ef",
+  "license": "Apache-2.0",
+  "examples": [
+    {
+      "file": "mcp_L67_request.json",
+      "source": "docs/specification/shopping/catalog/mcp.md#L67",
+      "schema": "shopping/catalog_search",
+      "op": "search",
+      "direction": "request",
+      "extract": "$.params.arguments.catalog"
+    },
+    {
+      "file": "mcp_L124_request.json",
+      "source": "docs/specification/shopping/catalog/mcp.md#L124",
+      "schema": "shopping/catalog_search",
+      "op": "search",
+      "direction": "request",
+      "extract": "$.params.arguments.catalog"
+    },
+    {
+      "file": "mcp_L162_response.json",
+      "source": "docs/specification/shopping/catalog/mcp.md#L162",
+      "schema": "shopping/catalog_search",
+      "op": "search",
+      "direction": "response",
+      "extract": "$.result.structuredContent"
+    }
+  ]
+}

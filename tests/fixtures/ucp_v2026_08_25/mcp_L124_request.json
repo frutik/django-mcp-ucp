@@ -1,0 +1,34 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "search_catalog",
+    "arguments": {
+      "meta": {
+        "ucp-agent": {
+          "profile": "https://platform.example/profiles/v2026-01/shopping-agent.json"
+        }
+      },
+      "catalog": {
+        "query": "blue running shoes",
+        "context": {
+          "address_country": "US",
+          "address_region": "CA",
+          "intent": "looking for comfortable everyday shoes"
+        },
+        "filters": {
+          "categories": [
+            "Footwear"
+          ],
+          "price": {
+            "max": 15000
+          }
+        },
+        "pagination": {
+          "limit": 20
+        }
+      }
+    }
+  }
+}

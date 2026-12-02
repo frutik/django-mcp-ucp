@@ -1,0 +1,29 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {python: "3.10", django: "Django>=4.2,<4.3"}
+          - {python: "3.12", django: "Django>=5.2,<5.3"}
+          - {python: "3.14", django: "Django>=6.1,<6.2"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]" "${{ matrix.django }}"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+      - run: pip install build && python -m build
+  schemas-reproducible:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone --quiet https://github.com/Universal-Commerce-Protocol/ucp.git vendor/ucp
+      - run: python scripts/import_ucp_schemas.py --ucp-repo vendor/ucp --tag v2026-08-25
+      - run: git diff --exit-code -- src/django_mcp_ucp/schemas tests/fixtures

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+# Local upstream checkouts used for audits; pinned revisions are recorded in ADR 0001 and schema manifests.
+vendor/
+.idea/
