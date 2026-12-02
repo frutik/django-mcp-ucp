@@ -45,7 +45,7 @@ Merchant search and mapping code stays in the merchant's project and is called t
 
 - Package, MCP SDK, MCP protocol and UCP versions are versioned independently (`02-protocol.md`).
 - Releases need only PyPI dependencies, so ADR 0010 (distribution) is a plain packaging task.
-- The package's license is still to be decided: MIT is proposed, and the bundled UCP schemas are
+- The package is MIT licensed (decided 2026-12-02; `LICENSE`, metadata `MIT AND Apache-2.0`), and the bundled UCP schemas are
   Apache-2.0 (ADR 0003).
 
 ## Verification

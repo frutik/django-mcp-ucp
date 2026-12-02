@@ -4,7 +4,9 @@ version = "0.1.0.dev0"
 description = "UCP Catalog Search over MCP for Django"
 readme = "README.md"
 requires-python = ">=3.10"
-# License not set yet: MIT is proposed, pending dependency/license review (01-architecture.md).
+# Our code is MIT; the bundled official UCP schemas are Apache-2.0 (unmodified, licence shipped alongside).
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "src/django_mcp_ucp/schemas/v2026_08_25/official/LICENSE"]
 dependencies = [
     "Django>=4.2",
     "mcp>=2.3,<3",  # public low-level Server API, ADR 0001

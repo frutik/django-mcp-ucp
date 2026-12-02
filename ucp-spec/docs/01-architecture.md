@@ -1,7 +1,7 @@
 # Architecture and scope
 
 ## Goal
-Enable a Django merchant to expose an existing search service through UCP with one business-logic hook and product mapping. Target integration time: 30–60 minutes excluding complex mapping. Package `django_mcp_ucp`; proposed MIT license subject to dependency/license review. Initial target UCP version `2026-08-25`, subject to verification and immutable revision pinning.
+Enable a Django merchant to expose an existing search service through UCP with one business-logic hook and product mapping. Target integration time: 30–60 minutes excluding complex mapping. Package `django_mcp_ucp`; MIT license (decided 2026-12-02; bundled UCP schemas remain Apache-2.0). Initial target UCP version `2026-08-25`, subject to verification and immutable revision pinning.
 
 ## Scope
 v0.1: Catalog Search, discovery, capability negotiation, official schemas, structured MCP responses, pagination, security, example application, conformance tests. v0.2: Catalog Lookup (`lookup_catalog`, `get_product`). No checkout, payments, orders, carts, LLM inference, ranking, taxonomy, mandatory database or search engine, or new MCP transport. REST binding is deferred.

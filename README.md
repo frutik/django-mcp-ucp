@@ -482,4 +482,14 @@ Lookup.
   profile fetching are left to your deployment.
 - **Concurrent cache misses** for the same profile URL each fetch it.
 - **`tools/list`** responses are about 130 KiB because the schemas are embedded.
-- **License:** not decided yet. MIT is proposed. The bundled UCP schemas are Apache-2.0.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+The bundled official UCP schemas (`src/django_mcp_ucp/schemas/*/official/`) and the official examples in
+`tests/fixtures/ucp_*/` are unmodified copies of, or extracts from, the
+[Universal Commerce Protocol](https://github.com/Universal-Commerce-Protocol/ucp), licensed under
+Apache-2.0. Their licence text ships with them in
+[`src/django_mcp_ucp/schemas/v2026_08_25/official/LICENSE`](src/django_mcp_ucp/schemas/v2026_08_25/official/LICENSE).
+Each file's SHA-256 is recorded in the manifest. The package metadata declares `MIT AND Apache-2.0`.
